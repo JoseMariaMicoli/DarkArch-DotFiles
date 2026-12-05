@@ -87,3 +87,15 @@
 | `john` | Ejecuta `/opt/john/run/john` (John the Ripper) |
 | `mic-off` / `mic-on` | Silencia o activa el micrófono predeterminado (`pactl`) |
 | `clean` | Limpia caché de `pacman`, paquetes huérfanos, logs (`>3d`) y `~/.cache/*` |
+| `vault-open` | Desbloquea `~/.Workspace.img` (LUKS2) y lo monta en `~/Workspace` |
+| `vault-close` | Desmonta `~/Workspace` y cierra el contenedor cifrado |
+| `vault-status` | Verifica si `~/Workspace` está montado y muestra el espacio usado |
+
+---
+
+## 5. Automatización de Bloqueo y Energía (`xidlehook` / `DPMS`)
+
+| Disparador | Acción | Configuración / Daemon |
+| :--- | :--- | :--- |
+| `5 min` (300 s) inactivo | Bloqueo automático de pantalla (ignora audio y pantalla completa) | `xidlehook` → `betterlockscreen -l blur` |
+| `10 min` (600 s) inactivo | Apagado energético de pantalla (`DPMS Off`) | `xset +dpms dpms 0 0 600` |
