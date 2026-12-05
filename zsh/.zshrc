@@ -226,3 +226,17 @@ mobsf-stop() {
 # Atajos BloodHound CE con bloodhound-cli en Workspace
 alias bh-up='cd ~/Workspace/.bloodhound-ce && bloodhound-cli up'
 alias bh-down='cd ~/Workspace/.bloodhound-ce && bloodhound-cli down'
+
+# SpiderFoot OSINT bajo demanda en Docker
+sf-start() {
+  mkdir -p ~/Workspace/.spiderfoot
+  docker run -d --rm --name spiderfoot \
+    -p 127.0.0.1:5001:5001 \
+    -v ~/Workspace/.spiderfoot:/var/lib/spiderfoot \
+    spiderfoot:local && \
+  echo "[+] SpiderFoot activo en http://127.0.0.1:5001"
+}
+
+sf-stop() {
+  docker stop spiderfoot && echo "[*] SpiderFoot detenido."
+}
