@@ -71,8 +71,6 @@ export PATH="$HOME/DarkArch-DotFiles/bin:$HOME/.local/bin:$(go env GOPATH)/bin:$
 
 alias ls='ls --color=auto'
 alias clean="sudo pacman -Sc && sudo pacman -Rs \$(pacman -Qtdq) && sudo journalctl --vacuum-time=3d && rm -rf ~/.cache/*"
-alias target='_target(){ echo "$1" > ~/.config/polybar/target }; _target'
-alias untarget='echo "NONE" > ~/.config/polybar/target'
 alias mic-off="pactl set-source-mute @DEFAULT_SOURCE@ 1"
 alias mic-on="pactl set-source-mute @DEFAULT_SOURCE@ 0"
 alias john='/opt/john/run/john'
@@ -147,3 +145,34 @@ vault-off() {
     # Return to home
     cd "$HOME"
 }
+# --- Polybar Target Management ---
+settarget() {
+    if [ -z "$1" ]; then
+        echo "Uso: settarget <IP_o_HOST> [NOMBRE_MAQUINA]"
+        return 1
+    fi
+    if [ -n "$2" ]; then
+        echo "$1 - $2" > ~/.config/polybar/target
+    else
+        echo "$1" > ~/.config/polybar/target
+    fi
+    export TARGET="$1"
+    echo "[+] Target fijado: $(cat ~/.config/polybar/target)"
+}
+
+cleartarget() {
+    : > ~/.config/polybar/target
+    unset TARGET
+    echo "[-] Target limpiado"
+}
+
+[ -s ~/.config/polybar/target ] && export TARGET=$(awk '{print $1}' ~/.config/polybar/target)
+
+# --- Búsqueda Interactiva (fzf + fd + rg) ---
+source <(fzf --zsh)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+export FZF_DEFAULT_OPTS='--color=bg+:#101820,bg:#0a0f14,spinner:#00eaff,hl:#ff003c,fg:#c5d1d9,header:#ff003c,info:#ffb000,pointer:#39ff14,marker:#39ff14,fg+:#ffffff,prompt:#00eaff,hl+:#ff003c'
+alias icat="kitty +kitten icat"
+export GPG_TTY=$(tty)

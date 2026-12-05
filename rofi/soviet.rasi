@@ -62,7 +62,7 @@ inputbar {
 
 icon-search {
     expand: false;
-    filename: "/home/xoce/Images/Ghost-Hydra-Icons/android-chrome-512x512.png";
+    filename: "/home/X0c3/Images/Ghost-Hydra-Icons/android-chrome-512x512.png";
     size: 32px;
     vertical-align: 0.5;
 }
