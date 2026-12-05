@@ -99,3 +99,17 @@
 | :--- | :--- | :--- |
 | `5 min` (300 s) inactivo | Bloqueo automático de pantalla (ignora audio y pantalla completa) | `xidlehook` → `betterlockscreen -l blur` |
 | `10 min` (600 s) inactivo | Apagado energético de pantalla (`DPMS Off`) | `xset +dpms dpms 0 0 600` |
+
+## Herramientas Ofensivas, C2 & OSINT (Bajo Demanda)
+
+> **Nota:** Todos los volúmenes de datos se almacenan dentro de `~/Workspace` (contenedor LUKS2) y escuchan únicamente en `127.0.0.1`. Asegúrate de ejecutar `vault-open` antes de iniciar cualquiera de estos servicios.
+
+| Comando / Alias | Herramienta / Servicio | Endpoint Local / Acción |
+| :--- | :--- | :--- |
+| `mobsf-start` / `mobsf-stop` | **MobSF** (Docker) | Inicia/detiene Mobile Security Framework en `http://127.0.0.1:8000` |
+| `bh-up` / `bh-down` | **BloodHound CE** (`bloodhound-cli`) | Inicia/detiene BHCE en `http://127.0.0.1:8080` (`~/Workspace/.bloodhound-ce`) |
+| `sf-start` / `sf-stop` | **SpiderFoot OSINT** (`spiderfoot:local`) | Inicia/detiene SpiderFoot en `http://127.0.0.1:5001` |
+| `havoc-ts` | **Havoc C2 Teamserver** | Levanta el Teamserver en `~/Workspace/Tools/Havoc` (`./profiles/havoc.yaotl`) |
+| `havoc-client` | **Havoc C2 Client** | Abre la interfaz gráfica del cliente de Havoc |
+| `gophish-start` / `gophish-stop` | **GoPhish** (Docker) | Inicia/detiene GoPhish Admin en `https://127.0.0.1:3333` (HTTP en `:8085`) |
+| `gophish-pass` | **GoPhish** | Muestra la contraseña temporal inicial de `admin` desde los logs |
