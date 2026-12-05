@@ -128,11 +128,6 @@ exec --no-startup-id caffeine
 exec --no-startup-id nm-applet
 exec_always --no-startup-id xrandr --output eDP-1 --mode 1920x1080 --auto
 
-# --- AUTO-LOCK POR INACTIVIDAD (5 MIN LOCK / 10 MIN DPMS) ---
-exec --no-startup-id xss-lock --transfer-sleep-lock -- betterlockscreen -l blur --nofork
-exec_always --no-startup-id xset s 300 300
-exec_always --no-startup-id xset +dpms dpms 0 0 600
-exec_always --no-startup-id "pkill -x xautolock; xautolock -time 5 -locker 'betterlockscreen -l blur' -detectsleep"
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets
 
 # --- NOTIFICACIONES (DUNST) ---
@@ -140,3 +135,9 @@ exec_always --no-startup-id "pkill -x dunst; dunst &"
 bindsym Control+space exec --no-startup-id dunstctl close
 bindsym Control+Shift+space exec --no-startup-id dunstctl close-all
 bindsym Control+Shift+period exec --no-startup-id dunstctl history-pop
+
+# --- AUTO-LOCK POR INACTIVIDAD (5 MIN LOCK / 10 MIN DPMS) ---
+exec_always --no-startup-id xset s on
+exec_always --no-startup-id xset s 300 300
+exec_always --no-startup-id xset +dpms dpms 600 600 600
+exec --no-startup-id xss-lock --transfer-sleep-lock -- betterlockscreen -l blur -- --nofork
