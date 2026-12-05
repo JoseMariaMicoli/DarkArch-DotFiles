@@ -240,3 +240,34 @@ sf-start() {
 sf-stop() {
   docker stop spiderfoot && echo "[*] SpiderFoot detenido."
 }
+
+# Havoc C2 (Teamserver + Client en Workspace)
+havoc-ts() {
+  cd ~/Workspace/Tools/Havoc && \
+  ./havoc server --profile ./profiles/havoc.yaotl -v
+}
+
+havoc-client() {
+  cd ~/Workspace/Tools/Havoc/client && \
+  ./Havoc
+}
+
+# GoPhish bajo demanda en Docker (datos en Workspace cifrado)
+gophish-start() {
+  mkdir -p ~/Workspace/.gophish
+  docker run -d --rm --name gophish \
+    -p 127.0.0.1:3333:3333 \
+    -p 127.0.0.1:8085:80 \
+    -v ~/Workspace/.gophish:/opt/gophish/data \
+    gophish/gophish:latest && \
+  echo "[+] GoPhish activo en https://127.0.0.1:3333 (usuario: admin)" && \
+  echo "[*] Ejecuta 'gophish-pass' para obtener la contraseña temporal inicial."
+}
+
+gophish-pass() {
+  docker logs gophish 2>&1 | grep -i "Please login with" | tail -n 1
+}
+
+gophish-stop() {
+  docker stop gophish && echo "[*] GoPhish detenido."
+}
