@@ -176,3 +176,35 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 export FZF_DEFAULT_OPTS='--color=bg+:#101820,bg:#0a0f14,spinner:#00eaff,hl:#ff003c,fg:#c5d1d9,header:#ff003c,info:#ffb000,pointer:#39ff14,marker:#39ff14,fg+:#ffffff,prompt:#00eaff,hl+:#ff003c'
 alias icat="kitty +kitten icat"
 export GPG_TTY=$(tty)
+
+# --- DARKARCH ENCRYPTED WORKSPACE VAULT ---
+vault-open() {
+  if mountpoint -q "$HOME/Workspace"; then
+    echo "[+] Workspace ya está montado."
+    return 0
+  fi
+  mkdir -p "$HOME/Workspace"
+  sudo cryptsetup open "$HOME/.Workspace.img" Workspace && \
+  sudo mount /dev/mapper/Workspace "$HOME/Workspace" && \
+  echo "[+] Workspace desbloqueado y montado en ~/Workspace"
+}
+
+vault-close() {
+  if mountpoint -q "$HOME/Workspace"; then
+    sudo umount "$HOME/Workspace" || return 1
+  fi
+  if [ -e /dev/mapper/Workspace ]; then
+    sudo cryptsetup close Workspace && \
+    echo "[+] Workspace desmontado y cifrado."
+  else
+    echo "[*] Workspace ya estaba cerrado."
+  fi
+}
+
+vault-status() {
+  if mountpoint -q "$HOME/Workspace"; then
+    echo "[UNLOCKED] ~/Workspace activo ($(df -h "$HOME/Workspace" | awk 'NR==2 {print $3 "/" $2 " usado"}'))"
+  else
+    echo "[LOCKED] ~/.Workspace.img cerrado"
+  fi
+}

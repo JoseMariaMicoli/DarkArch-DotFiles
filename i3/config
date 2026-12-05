@@ -139,6 +139,7 @@ bindsym Control+Shift+period exec --no-startup-id dunstctl history-pop
 
 
 
+
 # --- AUTO-LOCK CON BETTERLOCKSCREEN (5 MIN LOCK / 10 MIN DPMS) ---
 exec_always --no-startup-id xset s off
 exec_always --no-startup-id xset +dpms dpms 0 0 600
