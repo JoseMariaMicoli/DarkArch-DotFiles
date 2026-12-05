@@ -208,3 +208,21 @@ vault-status() {
     echo "[LOCKED] ~/.Workspace.img cerrado"
   fi
 }
+
+# MobSF (Mobile Security Framework) bajo demanda en Docker
+mobsf-start() {
+  mkdir -p ~/Workspace/.mobsf-data
+  docker run -d --rm --name mobsf \
+    -p 127.0.0.1:8000:8000 \
+    -v ~/Workspace/.mobsf-data:/home/mobsf/.MobSF \
+    opensecurity/mobile-security-framework-mobsf:latest && \
+  echo "[+] MobSF activo en http://127.0.0.1:8000 (Credenciales por defecto: mobsf / mobsf)"
+}
+
+mobsf-stop() {
+  docker stop mobsf && echo "[*] MobSF detenido."
+}
+
+# Atajos BloodHound CE con bloodhound-cli en Workspace
+alias bh-up='cd ~/Workspace/.bloodhound-ce && bloodhound-cli up'
+alias bh-down='cd ~/Workspace/.bloodhound-ce && bloodhound-cli down'
